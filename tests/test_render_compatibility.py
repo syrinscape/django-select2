@@ -17,3 +17,9 @@ class SelectRenderingTests(TestCase):
         widget.is_required = True
         html = str(widget.render("choice", "a", attrs={"id": "choice-id"}))
         self.assertNotIn('value=""', html)
+
+
+    def test_persistent_id_attaches_select_javascript(self):
+        widget = Select2Widget(attrs={"id": "persistent-id"}, choices=[("a", "Alpha")])
+        html = str(widget.render("choice", "a", attrs={}))
+        self.assertIn('var hashedSelector = "#" + "persistent-id";', html)

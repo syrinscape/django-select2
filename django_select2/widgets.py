@@ -212,7 +212,7 @@ class Select2Mixin(object):
 
         s = text_type(super(Select2Mixin, self).render(*args))  # Thanks to @ouhouhsami Issue#1
         s += self.media.render()
-        final_attrs = self.build_attrs(attrs)
+        final_attrs = self.build_attrs(self.attrs, attrs)
         id_ = final_attrs.get('id', None)
         s += self.render_js_code(id_, name, value, attrs, choices)
 
@@ -250,14 +250,14 @@ class Select2Widget(Select2Mixin, forms.Select):
     def init_options(self):
         self.options.pop('multiple', None)
 
-    def render_options(self, selected_choices):
+    def optgroups(self, name, value, attrs=None):
         original_choices = self.choices
         choices = list(original_choices)
         if not self.is_required and not any(value == "" for value, label in choices):
             choices.append(("", ""))
         self.choices = choices
         try:
-            return super(Select2Widget, self).render_options(selected_choices)
+            return super(Select2Widget, self).optgroups(name, value, attrs)
         finally:
             self.choices = original_choices
 
