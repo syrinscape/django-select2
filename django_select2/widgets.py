@@ -250,15 +250,16 @@ class Select2Widget(Select2Mixin, forms.Select):
     def init_options(self):
         self.options.pop('multiple', None)
 
-    def render_options(self, choices, selected_choices):
-        all_choices = chain(self.choices, choices)
-        if not self.is_required \
-                and len([value for value, txt in all_choices if value == '']) == 0:
-            # Checking if list already has empty choice
-            # as in the case of Model based Light fields.
-            choices = list(choices)
-            choices.append(('', '', ))  # Adding an empty choice
-        return super(Select2Widget, self).render_options(choices, selected_choices)
+    def render_options(self, selected_choices):
+        original_choices = self.choices
+        choices = list(original_choices)
+        if not self.is_required and not any(value == "" for value, label in choices):
+            choices.append(("", ""))
+        self.choices = choices
+        try:
+            return super(Select2Widget, self).render_options(selected_choices)
+        finally:
+            self.choices = original_choices
 
 
 class Select2MultipleWidget(Select2Mixin, forms.SelectMultiple):
