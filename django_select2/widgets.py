@@ -15,7 +15,7 @@ from django.core.validators import EMPTY_VALUES
 from django.utils.datastructures import MultiValueDict
 from django.utils.encoding import force_text
 from django.utils.safestring import mark_safe
-from django.utils.six import text_type
+from six import text_type
 
 from django_select2.media import (get_select2_css_libs,
                                   get_select2_heavy_js_libs,

@@ -7,7 +7,7 @@ import logging
 import re
 import threading
 
-from django.utils.six import binary_type, text_type
+from six import binary_type, text_type
 
 from . import __ENABLE_MULTI_PROCESS_SUPPORT as ENABLE_MULTI_PROCESS_SUPPORT
 from . import __GENERATE_RANDOM_ID as GENERATE_RANDOM_ID
