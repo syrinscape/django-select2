@@ -13,7 +13,7 @@ from django import forms
 from django.urls import reverse
 from django.core.validators import EMPTY_VALUES
 from django.utils.datastructures import MultiValueDict
-from django.utils.encoding import force_text
+from django.utils.encoding import force_str
 from django.utils.safestring import mark_safe
 from six import text_type
 
@@ -151,7 +151,7 @@ class Select2Mixin(object):
         if options.get('allowClear', None) is not None:
             options['allowClear'] = not self.is_required
         if options.get('placeholder'):
-            options['placeholder'] = force_text(options['placeholder'])
+            options['placeholder'] = force_str(options['placeholder'])
         return options
 
     def render_js_code(self, id_, *args):
@@ -325,8 +325,8 @@ class MultipleSelect2HiddenInput(forms.TextInput):
             data = []
         if len(initial) != len(data):
             return True
-        initial_set = set([force_text(value) for value in initial])
-        data_set = set([force_text(value) for value in data])
+        initial_set = set([force_str(value) for value in initial])
+        data_set = set([force_str(value) for value in data])
         return data_set != initial_set
 
     @property
@@ -433,7 +433,7 @@ class HeavySelect2Mixin(Select2Mixin):
         :return: The rendered JS array code.
         :rtype: :py:obj:`unicode`
         """
-        selected_choices = list(force_text(v) for v in selected_choices)
+        selected_choices = list(force_str(v) for v in selected_choices)
         txts = []
         all_choices = choices if choices else []
         choices_dict = dict()
@@ -444,8 +444,8 @@ class HeavySelect2Mixin(Select2Mixin):
             self_choices.set_extra_filter(**{'%s__in' % self.field.get_pk_field_name(): selected_choices})
 
         for val, txt in chain(self_choices, all_choices):
-            val = force_text(val)
-            choices_dict[val] = force_text(txt)
+            val = force_str(val)
+            choices_dict[val] = force_str(txt)
 
         for val in selected_choices:
             try:
